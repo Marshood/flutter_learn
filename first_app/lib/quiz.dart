@@ -4,7 +4,7 @@ import 'package:first_app/questions_screen.dart';
 import 'package:first_app/start_screen.dart';
 import 'package:first_app/results_screen.dart';
 
-class Quiz extends StatefulWidget { 
+class Quiz extends StatefulWidget {
   const Quiz({super.key});
 
   @override
@@ -44,16 +44,15 @@ class _QuizState extends State<Quiz> {
     Widget screenWidget = StartScreen(_switchScreen);
 
     if (_activeScreen == 'questions-screen') {
-      screenWidget = QuestionsScreen(
-        onSelectAnswer: _chooseAnswer,
-      );
-    }
-
-    if (_activeScreen == 'results-screen') {
+      _selectedAnswers = [];
+      screenWidget = QuestionsScreen(onSelectAnswer: _chooseAnswer);
+    } else if (_activeScreen == 'results-screen') {
       screenWidget = ResultsScreen(
         chosenAnswers: _selectedAnswers,
         onRestart: restartQuiz,
       );
+    } else {
+      _selectedAnswers.clear();
     }
 
     return MaterialApp(
